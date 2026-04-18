@@ -24,7 +24,9 @@ def generate_frames():
     if MODE == "camera":
         cap = cv2.VideoCapture(0)
     else:
-        cap = cv2.VideoCapture("assets/demo.mp4")
+        # 🔥 VIDEO PATH FIX (IMPORTANT)
+        video_path = os.path.join(BASE_DIR, '..', 'assets', 'demo.mp4')
+        cap = cv2.VideoCapture(video_path)
 
     if not cap.isOpened():
         print("❌ Video not opening")
@@ -46,7 +48,7 @@ def generate_frames():
                b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
 
-# 🔥 HOME ROUTE FIX (IMPORTANT)
+# 🔥 HOME ROUTE FIX
 @app.route('/')
 def home():
     return send_file(os.path.join(BASE_DIR, '..', 'frontend', 'index.html'))
