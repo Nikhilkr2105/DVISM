@@ -1,0 +1,153 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+    text-align: center;
+    cursor: none;
+}
+
+/* 🌌 SOFT GLOW BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,255,255,0.08), transparent);
+    z-index: -1;
+}
+
+/* PARTICLES */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* TITLE */
+h1 {
+    font-size: 40px;
+    margin-top: 20px;
+    color: #00f5ff;
+    text-shadow: 0 0 20px cyan, 0 0 40px cyan;
+}
+
+/* GLASS CARD */
+.glass {
+    margin: 30px auto;
+    width: 760px;
+    padding: 20px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,255,255,0.3);
+}
+
+/* BUTTONS */
+button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ACTIVE BUTTON */
+button.active {
+    background: cyan;
+    color: black;
+    box-shadow: 0 0 20px cyan;
+}
+
+button:hover {
+    background: cyan;
+    color: black;
+    box-shadow: 0 0 15px cyan;
+}
+
+/* VIDEO */
+img {
+    width: 720px;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* STATUS BOX */
+#statusBox {
+    margin: 20px auto;
+    font-size: 30px;
+    padding: 15px;
+    width: 300px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    letter-spacing: 2px;
+}
+
+/* SAFE */
+.safe {
+    background: rgba(0,255,0,0.2);
+    box-shadow: 0 0 20px lime;
+}
+
+/* UNSAFE */
+.unsafe {
+    background: rgba(255,0,0,0.2);
+    box-shadow: 0 0 20px red;
+    animation: blink 1s infinite;
+}
+
+/* BLINK */
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+/* WORKER */
+#worker {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* ALERT */
+#alertMsg {
+    font-size: 20px;
+    color: yellow;
+    margin-top: 10px;
+    text-shadow: 0 0 10px yellow;
+}
+
+/* ALERT LEVEL */
+#alertLevel {
+    color: orange;
+    font-size: 18px;
+}
+
+/* HISTORY */
+#historyList {
+    list-style: none;
+    padding: 0;
+}
+
+#historyList li {
+    margin: 5px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* FOOTER */
+footer {
+    margin-top: 20px;
+    color: #aaa;
+}

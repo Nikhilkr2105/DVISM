@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DVISM Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<h1>DVISM Safety Dashboard</h1>
+
+<div>
+    <button id="videoBtn" onclick="setMode('video')">🎥 Demo Mode</button>
+    <button id="cameraBtn" onclick="setMode('camera')">📷 Camera Mode</button>
+</div>
+
+<div class="glass">
+
+    <img src="/video" width="700"/>
+
+    <div id="statusBox">Checking...</div>
+
+    <p id="worker">Loading...</p>
+
+    <p id="alertMsg"></p>
+
+    <p id="alertLevel">Alert: NORMAL</p>
+
+    <h3>⚠️ Alert History</h3>
+    <ul id="historyList"></ul>
+
+</div>
+
+<footer>
+    Made with <span class="heart">💗</span> by Nikhil
+</footer>
+
+<script src="/script.js"></script>
+
+<!-- PARTICLES -->
+<script>
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    size: { value: 3 },
+    color: { value: "#00f5ff" },
+    line_linked: {
+      enable: true,
+      color: "#00f5ff"
+    },
+    move: { speed: 2 }
+  }
+});
+</script>
+
+<!-- CURSOR -->
+<script>
+const cursor = document.createElement("div");
+cursor.style.width = "15px";
+cursor.style.height = "15px";
+cursor.style.border = "2px solid cyan";
+cursor.style.borderRadius = "50%";
+cursor.style.position = "fixed";
+cursor.style.pointerEvents = "none";
+cursor.style.zIndex = "9999";
+document.body.appendChild(cursor);
+
+document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+</script>
+
+</body>
+</html>
