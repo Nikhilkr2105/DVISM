@@ -1,0 +1,4 @@
+flask
+opencv-python
+ultralytics
+numpy==1.26.4
