@@ -1,4 +1,4 @@
-from flask import Flask, Response, send_file, jsonify
+from flask import Flask, Response, send_file, send_from_directory, jsonify
 import cv2
 import os
 from utils.detection import process_frame, get_status, get_counts, get_history
@@ -24,9 +24,7 @@ def generate_frames():
     if MODE == "camera":
         cap = cv2.VideoCapture(0)
     else:
-        # 🔥 VIDEO PATH FIX (IMPORTANT)
-        video_path = os.path.join(BASE_DIR, '..', 'assets', 'demo.mp4')
-        cap = cv2.VideoCapture(video_path)
+        cap = cv2.VideoCapture("assets/demo.mp4")
 
     if not cap.isOpened():
         print("❌ Video not opening")
@@ -48,10 +46,9 @@ def generate_frames():
                b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
 
-# 🔥 HOME ROUTE FIX
 @app.route('/')
 def home():
-    return send_file(os.path.join(BASE_DIR, '..', 'frontend', 'index.html'))
+    return send_file("../frontend/index.html")
 
 
 @app.route('/video')
@@ -76,23 +73,20 @@ def history():
     return jsonify({"history": get_history()})
 
 
-# 🔥 STATIC FILE FIX
 @app.route('/style.css')
 def style():
-    return send_file(os.path.join(BASE_DIR, '..', 'frontend', 'style.css'))
+    return send_from_directory('../frontend', 'style.css')
 
 
 @app.route('/script.js')
 def script():
-    return send_file(os.path.join(BASE_DIR, '..', 'frontend', 'script.js'))
+    return send_from_directory('../frontend', 'script.js')
 
 
 @app.route('/alert.mp3')
 def alert_sound():
-    return send_file(os.path.join(BASE_DIR, '..', 'frontend', 'alert.mp3'))
+    return send_from_directory('../frontend', 'alert.mp3')
 
 
-# 🔥 RENDER DEPLOY FIX
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(debug=True)

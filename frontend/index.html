@@ -15,8 +15,8 @@
 <h1>DVISM Safety Dashboard</h1>
 
 <div>
-    <button id="videoBtn" onclick="setMode('video')">🎥 Demo Mode</button>
-    <button id="cameraBtn" onclick="setMode('camera')">📷 Camera Mode</button>
+    <button onclick="setMode('video')">🎥 Demo Mode</button>
+    <button onclick="setMode('camera')">📷 Camera Mode</button>
 </div>
 
 <div class="glass">
@@ -25,9 +25,12 @@
 
     <div id="statusBox">Checking...</div>
 
+    <!-- ORIGINAL SYSTEM -->
     <p id="worker">Loading...</p>
 
     <p id="alertMsg"></p>
+
+    <!-- ❌ REMOVED DUPLICATE COUNTS -->
 
     <p id="alertLevel">Alert: NORMAL</p>
 
@@ -37,12 +40,11 @@
 </div>
 
 <footer>
-    Made with <span class="heart">💗</span> by Nikhil
+    Made with <span class="heart">❤️</span> by Nikhil
 </footer>
 
 <script src="/script.js"></script>
 
-<!-- PARTICLES -->
 <script>
 particlesJS("particles-js", {
   particles: {
@@ -58,7 +60,6 @@ particlesJS("particles-js", {
 });
 </script>
 
-<!-- CURSOR -->
 <script>
 const cursor = document.createElement("div");
 cursor.style.width = "15px";

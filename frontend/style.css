@@ -7,16 +7,6 @@ body {
     cursor: none;
 }
 
-/* 🌌 SOFT GLOW BACKGROUND */
-body::before {
-    content: "";
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(0,255,255,0.08), transparent);
-    z-index: -1;
-}
-
 /* PARTICLES */
 #particles-js {
     position: fixed;
@@ -57,13 +47,6 @@ button {
     transition: 0.3s;
 }
 
-/* ACTIVE BUTTON */
-button.active {
-    background: cyan;
-    color: black;
-    box-shadow: 0 0 20px cyan;
-}
-
 button:hover {
     background: cyan;
     color: black;
@@ -83,7 +66,7 @@ img:hover {
     transform: scale(1.02);
 }
 
-/* STATUS BOX */
+/* STATUS */
 #statusBox {
     margin: 20px auto;
     font-size: 30px;
@@ -91,8 +74,6 @@ img:hover {
     width: 300px;
     border-radius: 15px;
     backdrop-filter: blur(10px);
-    transition: all 0.4s ease;
-    letter-spacing: 2px;
 }
 
 /* SAFE */
@@ -125,6 +106,13 @@ img:hover {
     color: yellow;
     margin-top: 10px;
     text-shadow: 0 0 10px yellow;
+}
+
+/* COUNTS */
+#counts {
+    font-size: 18px;
+    margin-top: 5px;
+    color: cyan;
 }
 
 /* ALERT LEVEL */
